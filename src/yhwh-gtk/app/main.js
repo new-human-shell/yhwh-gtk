@@ -11,7 +11,7 @@ const { binnamonWindowShape } = await import(shape);
 
 const id = 'com.thedynamiclinker.Sinammon';
 GLib.set_prgname(id);
-GLib.set_application_name('Sinammon');
+GLib.set_application_name('YHWH GTK');
 const application = new Gtk.Application({ application_id: id, flags: Gio.ApplicationFlags.HANDLES_COMMAND_LINE });
 const profile = GLib.getenv('SINAMMON_PROFILE');
 const ui = GLib.getenv('SINAMMON_UI');
@@ -83,7 +83,7 @@ function fail(error) {
   if (!window) return;
   console.error(error);
   const dialog = new Gtk.MessageDialog({ transient_for: window, modal: true, message_type: Gtk.MessageType.ERROR,
-    buttons: Gtk.ButtonsType.CLOSE, text: 'Sinammon could not continue', secondary_text: error });
+    buttons: Gtk.ButtonsType.CLOSE, text: 'YHWH GTK could not continue', secondary_text: error });
   dialog.connect('response', () => { dialog.destroy(); window?.destroy(); });
   dialog.show();
 }
@@ -110,9 +110,9 @@ function choose(action, directory, { name, title } = {}) {
 function confirmQuit() {
   window.present();
   const dialog = new Gtk.MessageDialog({ transient_for: window, modal: true, message_type: Gtk.MessageType.WARNING,
-    text: 'Quit Sinammon?', secondary_text: 'Quitting will stop any terminal tasks still running.' });
+    text: 'Quit YHWH GTK?', secondary_text: 'Quitting will stop any terminal tasks still running.' });
   dialog.add_button('Cancel', Gtk.ResponseType.CANCEL);
-  dialog.add_button('Quit Sinammon', Gtk.ResponseType.ACCEPT);
+  dialog.add_button('Quit YHWH GTK', Gtk.ResponseType.ACCEPT);
   dialog.set_default_response(Gtk.ResponseType.CANCEL);
   return new Promise(resolve => {
     dialog.connect('response', (_dialog, response) => {
@@ -253,7 +253,7 @@ function createWindow(args, cwd) {
   const [, geometry] = GLib.file_get_contents(el + '/etc/default/window.json');
   const { width, height, minWidth, minHeight, maximized } = JSON.parse(decode.decode(geometry));
   Gtk.Window.set_default_icon_from_file(el + '/share/yhwh/assets/icon.png');
-  window = new Gtk.ApplicationWindow({ application, title: 'Sinammon', default_width: width, default_height: height,
+  window = new Gtk.ApplicationWindow({ application, title: 'YHWH GTK', default_width: width, default_height: height,
     decorated: !customFrame });
   window.set_size_request(minWidth, minHeight);
   if (maximized) window.maximize();
@@ -269,7 +269,7 @@ function createWindow(args, cwd) {
   view.connect('notify::title', () => {
     if (view.get_uri() !== page) return;
     const title = view.get_title();
-    window.set_title(title && title !== 'YHWH' ? title + ' · Sinammon' : 'Sinammon');
+    window.set_title(title && title !== 'YHWH' ? title + ' · YHWH GTK' : 'YHWH GTK');
   });
   view.connect('decide-policy', (_view, decision, type) => {
     if (type === WebKit.PolicyDecisionType.RESPONSE) return false;
@@ -282,7 +282,7 @@ function createWindow(args, cwd) {
     if (uri === page) fail(error.message);
     return false;
   });
-  view.connect('web-process-terminated', () => fail('WebKit stopped. Reopen Sinammon to restart the workspace.'));
+  view.connect('web-process-terminated', () => fail('WebKit stopped. Reopen YHWH GTK to restart the workspace.'));
   window.add(view);
   window.connect('delete-event', () => {
     if (!ready) return false;
@@ -297,7 +297,7 @@ function createWindow(args, cwd) {
   window.show_all();
   const launcher = new Gio.SubprocessLauncher({ flags: Gio.SubprocessFlags.STDIN_PIPE | Gio.SubprocessFlags.STDOUT_PIPE });
   launcher.set_cwd(cwd);
-  subprocess = launcher.spawnv([node, root + '/src/yhwh-sinammon/app/backend.cjs', ...args]);
+  subprocess = launcher.spawnv([node, root + '/src/yhwh-gtk/app/backend.cjs', ...args]);
   stream = subprocess.get_stdin_pipe();
   const input = new Gio.DataInputStream({ base_stream: subprocess.get_stdout_pipe() });
   readMessages(input, nativeOperations(media));

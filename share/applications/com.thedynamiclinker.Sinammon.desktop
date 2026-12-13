@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Sinammon
+Name=YHWH GTK
 Comment=The YHWH workspace and shell for Cinnamon
-Exec=yhwh-sinammon --desktop-launch %f
-TryExec=yhwh-sinammon
-Icon=yhwh-sinammon
+Exec=yhwh-gtk --desktop-launch %f
+TryExec=yhwh-gtk
+Icon=yhwh-gtk
 Terminal=false
 Categories=Utility;TextEditor;
 Keywords=Shell;Terminal;Markdown;Files;

@@ -4,18 +4,18 @@ const path = require('node:path');
 const { root } = require('./el.cjs');
 
 const entries = [
-  'bin/yhwh-sinammon',
-  'share/man/man1/yhwh-sinammon.1',
+  'bin/yhwh-gtk',
+  'share/man/man1/yhwh-gtk.1',
   'share/applications/com.thedynamiclinker.Sinammon.desktop',
-  'share/icons/hicolor/scalable/apps/yhwh-sinammon.svg',
+  'share/icons/hicolor/scalable/apps/yhwh-gtk.svg',
 ];
-const sources = [...entries, 'src/tools/gtk', 'src/yhwh-sinammon/app', 'src/yhwh-sinammon/src'];
+const sources = [...entries, 'src/tools/gtk', 'src/yhwh-gtk/app', 'src/yhwh-gtk/src'];
 const exists = filename => fs.existsSync(filename) || fs.lstatSync(filename, { throwIfNoEntry: false }) !== undefined;
 const ownLink = (file, target) => fs.lstatSync(file, { throwIfNoEntry: false })?.isSymbolicLink() && fs.readlinkSync(file) === target;
 
 function install(prefix, remove) {
-  const runtime = path.join(prefix, 'lib/yhwh-sinammon');
-  const marker = path.join(runtime, '.yhwh-sinammon-install');
+  const runtime = path.join(prefix, 'lib/yhwh-gtk');
+  const marker = path.join(runtime, '.yhwh-gtk-install');
   const links = entries.map(entry => {
     const filename = path.join(prefix, entry);
     return [filename, path.relative(path.dirname(filename), path.join(runtime, entry))];
@@ -34,7 +34,7 @@ function install(prefix, remove) {
   }
 
   fs.mkdirSync(path.dirname(runtime), { recursive: true });
-  const staging = fs.mkdtempSync(path.join(path.dirname(runtime), '.yhwh-sinammon-'));
+  const staging = fs.mkdtempSync(path.join(path.dirname(runtime), '.yhwh-gtk-'));
   const payload = path.join(staging, 'payload');
   const previous = path.join(staging, 'previous');
   try {
@@ -43,7 +43,7 @@ function install(prefix, remove) {
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.cpSync(path.join(root, entry), destination, { recursive: true });
     }
-    fs.writeFileSync(path.join(payload, path.basename(marker)), 'yhwh-sinammon\n');
+    fs.writeFileSync(path.join(payload, path.basename(marker)), 'yhwh-gtk\n');
     if (managed) fs.renameSync(runtime, previous);
     try {
       fs.renameSync(payload, runtime);
@@ -65,6 +65,6 @@ try {
   const prefix = path.resolve(process.argv[3] || path.join(os.homedir(), '.global'));
   install(prefix, process.argv[2] === 'uninstall');
 } catch (error) {
-  console.error('Sinammon installation: ' + error.message);
+  console.error('YHWH GTK installation: ' + error.message);
   process.exitCode = 1;
 }

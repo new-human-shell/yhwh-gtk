@@ -38,7 +38,7 @@ const session = createSession({
 const input = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 input.on('close', () => {
   session.stop();
-  for (const { reject } of pending.values()) reject(new Error('Sinammon closed.'));
+  for (const { reject } of pending.values()) reject(new Error('YHWH GTK closed.'));
   pending.clear();
 });
 process.stdout.on('error', () => input.close());

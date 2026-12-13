@@ -10,14 +10,14 @@ const argument = text => '"' + value(text.replace(/[\\"$`]/g, '\\$&')).replace(/
 async function install() {
   const directory = path.join(process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local/share'), 'applications');
   const entry = path.join(directory, id + '.desktop');
-  const executable = path.join(root, 'bin', 'yhwh-sinammon');
+  const executable = path.join(root, 'bin', 'yhwh-gtk');
   const contents = `[Desktop Entry]
 Type=Application
-Name=Sinammon
+Name=YHWH GTK
 Comment=The YHWH workspace and shell for Cinnamon
 Exec=${argument(executable)} --desktop-launch %f
 TryExec=${value(executable)}
-Icon=${value(path.join(root, 'share/icons/hicolor/scalable/apps/yhwh-sinammon.svg'))}
+Icon=${value(path.join(root, 'share/icons/hicolor/scalable/apps/yhwh-gtk.svg'))}
 Terminal=false
 Categories=Utility;TextEditor;
 Keywords=Shell;Terminal;Markdown;Files;
@@ -38,7 +38,7 @@ StartupWMClass=${id}
   } finally {
     await fs.rm(staging, { recursive: true, force: true });
   }
-  console.log('Sinammon desktop app: ' + entry);
+  console.log('YHWH GTK desktop app: ' + entry);
 }
 
-install().catch(error => { console.error('Sinammon installation: ' + error.message); process.exitCode = 1; });
+install().catch(error => { console.error('YHWH GTK installation: ' + error.message); process.exitCode = 1; });

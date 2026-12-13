@@ -50,7 +50,7 @@ test('the pipe bridge shares desktop files, prefix configuration and terminal op
   assert.equal(spawnSync('mkfifo', [requests, responses], { stdio: 'inherit' }).status, 0);
   // Use Unix pipes like Gio.Subprocess, which launches the production backend.
   const child = spawn('bash', ['-c', 'exec "$3" "$4" --open=notes.md < "$1" > "$2"', 'sinammon-test', requests, responses,
-    process.execPath, path.join(root, 'src/yhwh-sinammon/app/backend.cjs')], {
+    process.execPath, path.join(root, 'src/yhwh-gtk/app/backend.cjs')], {
     cwd, env, stdio: 'inherit',
   });
   const close = once(child, 'close');
@@ -75,7 +75,7 @@ test('the pipe bridge shares desktop files, prefix configuration and terminal op
     const existing = messages.find(predicate);
     if (existing) return Promise.resolve(existing);
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { listeners.delete(listener); reject(new Error('Timed out waiting for a Sinammon message.')); }, 3500);
+      const timer = setTimeout(() => { listeners.delete(listener); reject(new Error('Timed out waiting for a GTK message.')); }, 3500);
       function listener(message) {
         if (!predicate(message)) return;
         clearTimeout(timer);
@@ -211,7 +211,7 @@ test('the installer registers the checkout launcher and preserves an existing en
     assert.equal(result.status, 0, result.stderr);
   }
   const entry = path.join(data, 'applications/com.thedynamiclinker.Sinammon.desktop');
-  assert.match(await fs.readFile(entry, 'utf8'), /^Name=Sinammon$/m);
+  assert.match(await fs.readFile(entry, 'utf8'), /^Name=YHWH GTK$/m);
   await fs.writeFile(entry, 'locally modified');
   assert.equal(run().status, 1);
   assert.equal(await fs.readFile(entry, 'utf8'), 'locally modified');

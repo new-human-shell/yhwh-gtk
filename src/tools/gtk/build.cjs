@@ -4,7 +4,7 @@ const { createHash } = require('node:crypto');
 const { createRequire } = require('node:module');
 const { root, elRoot } = require('./el.cjs');
 
-const interfaceDir = 'src/yhwh-sinammon';
+const interfaceDir = 'src/yhwh-gtk';
 const target = 'safari16';
 async function fingerprint(el, requireEl) {
   const hash = createHash('sha256');
@@ -54,6 +54,6 @@ async function build(cache = path.join(root, 'var/cache')) {
   }
 }
 module.exports = { build };
-if (require.main === module) build().then(ui => console.log('Built Sinammon shared UI: ' + ui)).catch(error => {
+if (require.main === module) build().then(ui => console.log('Built YHWH GTK shared UI: ' + ui)).catch(error => {
   console.error(error.message); process.exitCode = 1;
 });

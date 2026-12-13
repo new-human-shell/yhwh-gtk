@@ -1,12 +1,12 @@
 const path = require('node:path');
 const { root, elRoot } = require('./el.cjs');
 
-const help = `yhwh-sinammon — Open the Sinammon GTK shell
+const help = `yhwh-gtk — Open YHWH in GTK
 
-Usage: yhwh sinammon [PATH] [--theme THEME]
-       yhwh sinammon --settings=profiles
-       yhwh sinammon --check-runtime
-       yhwh sinammon --session
+Usage: yhwh-gtk [PATH] [--theme THEME]
+       yhwh-gtk --settings=profiles
+       yhwh-gtk --check-runtime
+       yhwh-gtk --session
 
 Without a path, open the calling shell's working directory.
 The desktop menu opens the configured default directory.
@@ -44,12 +44,12 @@ async function main(argv = process.argv.slice(2)) {
   Object.assign(env, { SINAMMON_ROOT: root, YHWH_EL_SOURCE: el, SINAMMON_UI: ui, SINAMMON_PROFILE: profile, SINAMMON_NODE: process.execPath,
     YHWH_NODE: process.execPath, YHWH_INTERFACE: 'sinammon' });
   delete env.ELECTRON_RUN_AS_NODE;
-  process.exitCode = await launchGUI(cjs, ['-m', path.join(root, 'src/yhwh-sinammon/app/main.js'), ...args], { env });
+  process.exitCode = await launchGUI(cjs, ['-m', path.join(root, 'src/yhwh-gtk/app/main.js'), ...args], { env });
 }
 
 module.exports = { main };
 
 if (require.main === module) main().catch(error => {
-  console.error('yhwh-sinammon: ' + error.message);
+  console.error('yhwh-gtk: ' + error.message);
   process.exitCode = 1;
 });

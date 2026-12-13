@@ -25,7 +25,7 @@ print('CJS ' + imports.system.version + ', GTK ' + Gtk.get_major_version() + '.'
 `;
 
 async function runtime() {
-  if (process.platform !== 'linux') throw new Error('Sinammon requires Linux, Cinnamon CJS, GTK 3 and WebKitGTK 4.1.');
+  if (process.platform !== 'linux') throw new Error('YHWH GTK requires Linux, Cinnamon CJS, GTK 3 and WebKitGTK 4.1.');
   const env = { ...process.env };
   const dataDirs = (env.XDG_DATA_DIRS || '').split(path.delimiter);
   const cinnamon = dataDirs.map(dir => /^(.+\/[^/]+-cjs-[^/]+)\/share(?:\/|$)/.exec(dir)?.[1]).filter(Boolean);
