@@ -33,3 +33,7 @@ install-desktop:
 
 uninstall:
 	"$(NODE)" src/tools/gtk/install-prefix.cjs uninstall "$(DESTDIR)$(PREFIX)"
+
+
+.PHONY: db
+db: ; @cat -- README.md
