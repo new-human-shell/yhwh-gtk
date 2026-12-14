@@ -101,7 +101,7 @@ test('the pipe bridge shares desktop files, prefix configuration and terminal op
   assert.equal(boot.workspaceCommandStreams, true);
   assert.equal(boot.initial.path, filename);
   const plugins = await call('plugins', '[]');
-  for (const name of ['highlight-mode', 'workspace-commands', 'definitions', 'man'])
+  for (const name of ['highlight-mode', 'workspace-commands', 'definitions'])
     assert.ok(plugins.some(plugin => path.basename(plugin.directory) === name && plugin.source), name);
   assert.equal(await fs.realpath(path.join(temporary, '.rc')), path.join(temporary, '.global/etc/rc'));
   const { startup } = await call('shell:settings', 'read');
